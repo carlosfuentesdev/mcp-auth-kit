@@ -5,13 +5,13 @@
   "description": "Drop-in OAuthClientProvider wrapper for @modelcontextprotocol/sdk that fixes proactive token refresh, dynamic client registration retry, and trailing-slash resource normalization bugs seen across real MCP clients.",
   "license": "MIT",
   "author": "Carlos (Then Apply)",
-  "homepage": "https://github.com/Karlangas12/mcp-auth-kit#readme",
+  "homepage": "https://github.com/carlosfuentesdev/mcp-auth-kit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Karlangas12/mcp-auth-kit.git"
+    "url": "git+https://github.com/carlosfuentesdev/mcp-auth-kit.git"
   },
   "bugs": {
-    "url": "https://github.com/Karlangas12/mcp-auth-kit/issues"
+    "url": "https://github.com/carlosfuentesdev/mcp-auth-kit/issues"
   },
   "keywords": [
     "mcp",
