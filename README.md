@@ -1,13 +1,13 @@
 # mcp-auth-kit
 
 A drop-in wrapper for `@modelcontextprotocol/sdk`'s `OAuthClientProvider` that
-fixes four OAuth token-lifecycle bugs currently open, unresolved, and older
-than 30 days across **six independent MCP client codebases** (verified
-2026-09-29):
+handles four OAuth token-lifecycle problems reported in real MCP clients. When
+last checked (2026-12-21), three of these reports were still open and one had
+been closed:
 
-| # | Bug | Real, open issue |
+| # | Bug | Report |
 |---|-----|-------------------|
-| a | Token expires silently — no `refresh_token`/`expires_in` handling | [anthropics/claude-code#26281](https://github.com/anthropics/claude-code/issues/26281) |
+| a | Token expires silently — no `refresh_token`/`expires_in` handling | [anthropics/claude-code#26281](https://github.com/anthropics/claude-code/issues/26281) (closed 2026-11-28) |
 | b | "Dynamic client registration not supported" — no retry on transient failure | [openai/codex#13200](https://github.com/openai/codex/issues/13200) |
 | c | Trailing slash on the `resource` param breaks auth with Microsoft Entra ID | [anthropics/claude-code#52871](https://github.com/anthropics/claude-code/issues/52871) |
 | d | Client has a valid `refresh_token` but never uses it to renew MCP OAuth tokens | [openai/codex#17265](https://github.com/openai/codex/issues/17265) |
@@ -715,7 +715,7 @@ produced the tarball. The package API is unchanged from 1.0.1; this is a minor
 rather than a patch because the supported Node floor is now `>=20` (Node 18 is
 end-of-life), which drops support for consumers still on Node 18.
 
-Every fix in the table above came out of a real, open, unresolved issue, and
+Every fix in the table above came out of a real reported issue, and
 each one is pinned by a test that first reproduces the failure against an
 unwrapped provider. Several tests drive the SDK's real `auth()` orchestrator
 rather than a mock, because the bugs that mattered most only appeared through
